@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>All Products</h2>
+        <form method="get" action="/displayProduct" style="margin-bottom:12px">
+            <input type="text" name="category" placeholder="Filter by category" th:value="${category}"/>
+            <button class="btn" type="submit">Filter</button>
+            <a class="btn" href="/displayProduct">Clear</a>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${products}">
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${p.price}"></td>
+                    <td th:text="${p.category}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="row">
+            <a class="btn" href="/">Back</a>
+        </div>
+    </div>
+</body>
+</html>
